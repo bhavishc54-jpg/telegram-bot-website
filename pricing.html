@@ -141,6 +141,10 @@
       box-shadow: var(--shadow);
     }
 
+    .plan-description {
+      min-height: 4.8rem;
+    }
+
     .price {
       display: flex;
       align-items: baseline;
@@ -151,6 +155,12 @@
 
     .amount { font-size: 2.7rem; font-weight: 900; color: var(--ink); }
     .period { color: var(--muted); }
+
+    .billing {
+      margin-bottom: 1rem;
+      color: var(--blue-dark);
+      font: 700 0.9rem/1.4 "Trebuchet MS", sans-serif;
+    }
 
     ul {
       display: grid;
@@ -188,6 +198,34 @@
       background: rgba(255, 255, 255, 0.7);
     }
 
+    .tax-note {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(29, 155, 240, 0.24);
+      border-radius: 8px;
+      color: var(--blue-dark);
+      background: rgba(255, 255, 255, 0.78);
+      font: 800 0.98rem/1.45 "Trebuchet MS", sans-serif;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .faq-item {
+      padding: 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .faq-item h3 {
+      font-size: 1.1rem;
+    }
+
     footer {
       padding: 2rem clamp(1rem, 6vw, 5rem);
       color: var(--muted);
@@ -196,7 +234,8 @@
     }
 
     @media (max-width: 860px) {
-      .plans { grid-template-columns: 1fr; }
+      .plans,
+      .faq-grid { grid-template-columns: 1fr; }
       .links { font-size: 0.86rem; }
     }
   </style>
@@ -216,51 +255,76 @@
     <section class="intro">
       <span class="eyebrow">Simple packages</span>
       <h1>Pricing for every Telegram bot launch.</h1>
-      <p>Use these plans as public-facing pricing for a Telegram bot product, service, or automation offer. Replace the numbers later if your final commercial terms change.</p>
+      <p>Clear monthly pricing for Telegram bot setup services. Starter is $9/month, Pro is $19/month, and Custom is Contact Us.</p>
     </section>
 
     <section class="plans" aria-label="Pricing plans">
-      <article class="plan">
-        <h3>Starter</h3>
-        <p>For early launches and validation.</p>
-        <div class="price"><span class="amount">$49</span><span class="period">/ month</span></div>
+      <article class="plan" id="starter">
+        <h3>Starter Plan</h3>
+        <p class="plan-description">For individuals and small businesses who need a basic Telegram bot setup.</p>
+        <div class="price"><span class="amount">$9</span><span class="period">/ month</span></div>
+        <p class="billing">Billing type: Monthly subscription</p>
         <ul>
-          <li>One Telegram bot workflow</li>
-          <li>Basic command menu</li>
+          <li>1 Telegram bot setup</li>
+          <li>Basic auto-reply flow</li>
+          <li>Basic website integration</li>
           <li>Email support</li>
-          <li>Monthly performance check</li>
+          <li>Delivery within 3-5 business days</li>
         </ul>
-        <a class="button" href="index.html">Choose Starter</a>
+        <a class="button" href="#pricing-faq">Buy Starter</a>
       </article>
 
-      <article class="plan featured">
-        <h3>Pro</h3>
-        <p>For bots that handle leads, orders, or support.</p>
-        <div class="price"><span class="amount">$149</span><span class="period">/ month</span></div>
+      <article class="plan featured" id="pro">
+        <h3>Pro Plan</h3>
+        <p class="plan-description">For businesses that need a more advanced Telegram bot and website setup.</p>
+        <div class="price"><span class="amount">$19</span><span class="period">/ month</span></div>
+        <p class="billing">Billing type: Monthly subscription</p>
         <ul>
-          <li>Three automated workflows</li>
-          <li>Lead capture and routing</li>
-          <li>Priority support</li>
-          <li>Weekly optimization notes</li>
+          <li>1 advanced Telegram bot setup</li>
+          <li>Custom commands and auto-replies</li>
+          <li>Website integration</li>
+          <li>Lead capture/contact form support</li>
+          <li>Priority email support</li>
+          <li>Delivery within 3-5 business days</li>
         </ul>
-        <a class="button" href="index.html">Choose Pro</a>
+        <a class="button" href="#pricing-faq">Buy Pro</a>
       </article>
 
-      <article class="plan">
-        <h3>Scale</h3>
-        <p>For high-volume communities and teams.</p>
-        <div class="price"><span class="amount">$399</span><span class="period">/ month</span></div>
+      <article class="plan" id="custom">
+        <h3>Custom Plan</h3>
+        <p class="plan-description">For custom automation, advanced workflows, or special requirements.</p>
+        <div class="price"><span class="amount">Contact Us</span></div>
+        <p class="billing">Billing type: Custom quote based on requirements</p>
         <ul>
-          <li>Unlimited workflow planning</li>
-          <li>Admin reporting dashboard</li>
-          <li>Custom integrations</li>
-          <li>Dedicated launch support</li>
+          <li>Custom Telegram bot logic</li>
+          <li>Advanced automation setup</li>
+          <li>Website or landing page integration</li>
+          <li>Custom pricing based on requirements</li>
         </ul>
-        <a class="button" href="index.html">Choose Scale</a>
+        <a class="button" href="#pricing-faq">Contact Us</a>
       </article>
     </section>
 
-    <p class="note">Prices shown are placeholders for the website launch. Update them to match your final offer before accepting payments.</p>
+    <p class="tax-note">Taxes may apply and will be calculated at checkout.</p>
+
+    <section class="faq-grid" id="pricing-faq" aria-label="Pricing FAQ">
+      <article class="faq-item">
+        <h3>Are taxes included?</h3>
+        <p>Taxes may apply and will be calculated at checkout.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Can I cancel anytime?</h3>
+        <p>Yes, you can cancel your subscription anytime.</p>
+      </article>
+      <article class="faq-item">
+        <h3>What happens after I buy?</h3>
+        <p>After purchase, we will contact you by email to collect your Telegram bot requirements and start setup.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Do prices match checkout?</h3>
+        <p>Yes, all prices shown on this website are the same as the prices shown at checkout.</p>
+      </article>
+    </section>
   </main>
 
   <footer>
